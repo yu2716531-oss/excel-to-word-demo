@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Excel跨表匹配批量生成Word · 档案签合成体验版</title>
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;--green:#215941;--ink:#20352b;--muted:#5f7066;--line:#dce5db;--bg:#f3f6f1;color:var(--ink);background:var(--bg);line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:24px 22px 40px}header{background:var(--green);color:white;border-radius:18px;padding:25px 28px;margin-bottom:16px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.eyebrow{font-size:12px;letter-spacing:.12em;color:#d7e9d3;font-weight:700}h1{font-size:33px;line-height:1.2;margin:11px 0 9px}h2{font-size:20px;margin:0 0 9px}h3{font-size:16px;margin:0 0 8px}p{margin:0 0 10px}.muted{font-size:14px;color:var(--muted)}header p{color:#dcebe0;margin:0}.badge{padding:8px 12px;border:1px solid #81a58a;border-radius:999px;color:#ecf9de;white-space:nowrap;font-size:13px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin-bottom:15px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.step{border:1px solid var(--line);background:white;padding:12px;border-radius:11px;font-size:14px}.step strong{color:var(--green);font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pane{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcfa}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}label{font-size:14px}select,button{font:inherit;padding:8px 11px;border:1px solid #cfdbce;border-radius:8px;background:white;color:var(--ink);max-width:100%}button{cursor:pointer;font-weight:650}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}.fields{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 11px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;gap:6px}.chip input{accent-color:var(--green)}.tablewrap{overflow:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13px;min-width:390px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-width:250px}th{background:#eaf1e9;color:#335545;font-size:12px}td.bad{color:#ab3728;font-weight:700}td.ok{color:var(--green);font-weight:700}.notice{border:1px solid #d7e4d8;background:#f0f6ef;border-radius:9px;padding:10px 12px;margin:10px 0}.notice.bad{color:#9b3027;background:#fff0ec;border-color:#efc9bd}.notice.ok{color:#235941}.stats{display:flex;gap:8px;flex-wrap:wrap}.stats span{padding:7px 10px;border:1px solid var(--line);background:#f5f8f4;border-radius:8px}.preview{white-space:pre-wrap;background:#f8faf7;border:1px solid var(--line);border-radius:12px;padding:19px;line-height:1.8;min-height:170px}.limit{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:13px;padding-top:13px}footer{color:var(--muted);font-size:13px} [hidden]{display:none!important}@media(max-width:760px){main{padding:14px 12px}header{padding:21px 17px;flex-direction:column;gap:10px}h1{font-size:27px}.grid,.steps{grid-template-columns:1fr}.card{padding:15px}.step{padding:8px 12px}}
+.headright{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.langlabel{font-size:12px;display:flex;align-items:center;gap:9px;color:#e4f0de}.langlabel select{background:#fff;color:#215941;min-width:94px}.headright .badge{white-space:normal;text-align:right}@media(max-width:760px){.headright{align-items:flex-start}.headright .badge{text-align:left}}[lang="en"] header h1{font-size:30px}[lang="en"] .badge{max-width:285px}[lang="en"] .chip{font-size:13px}[lang="en"] .tablewrap table{min-width:420px}
+</style></head><body><main>
+<header><div><div class="eyebrow" data-i18n="brand">叙白集 · 档案签 / FILE TAG DEMO</div><h1><span data-i18n="title1">Excel跨表匹配</span><br><span data-i18n="title2">批量生成 Word</span></h1><p data-i18n="subtitle">可操作合成体验版 · 内置虚构数据 · 真实 DOCX 输出</p></div><div class="headright"><span class="badge" data-i18n="badge">无上传 / 无安装 / 不读用户文件</span><label class="langlabel" for="langSelect">界面语言 / UI language<select id="langSelect" aria-label="界面语言 / UI language"><option value="zh">中文</option><option value="en">English</option></select></label></div></header>
+<div class="steps"><div class="step"><strong data-i18n="step1">01 · 选固定样例</strong><br><span data-i18n="step1sub">观察主表与乱序补充表</span></div><div class="step"><strong data-i18n="step2">02 · 实际检查并匹配</strong><br><span data-i18n="step2sub">发现错误则禁止导出</span></div><div class="step"><strong data-i18n="step3">03 · 预览与下载</strong><br><span data-i18n="step3sub">生成合成示例的真实 Word</span></div></div>
+<section class="card"><h2 data-i18n="sec1">01 / 选择内置样例与字段</h2><p class="muted" data-i18n="intro">体验版没有本地文件选择、任意文件导入或自定义数据入口。两套示例全部在本页内，姓名和编号均为虚构。</p>
+<div class="row"><label for="scenario" data-i18n="sampleLabel">内置样例</label><select id="scenario"><option value="clean" data-i18n="sampleA">样例 A：正常两表（乱序、补充独有）</option><option value="bad" data-i18n="sampleB">样例 B：重复、空号、缺匹配、错误值</option></select></div>
+<div class="grid"><div class="pane"><h3 data-i18n="master">主表 · 人员（每人一行）</h3><div class="row"><label for="masterKey" data-i18n="joinKey">关联字段</label><select id="masterKey"><option value="工号" data-i18n="employeeId">工号</option><option value="姓名" data-i18n="name">姓名</option></select></div><div class="tablewrap"><table><thead id="mHead"></thead><tbody id="mBody"></tbody></table></div></div><div class="pane"><h3 data-i18n="extra">补充表 · 业务（乱序）</h3><div class="row"><label for="extraKey" data-i18n="joinKey">关联字段</label><select id="extraKey"><option value="人员编号" data-i18n="personId">人员编号</option><option value="岗位" data-i18n="role">岗位</option></select></div><div class="tablewrap"><table><thead id="eHead"></thead><tbody id="eBody"></tbody></table></div></div></div>
+<p class="muted" style="margin-top:12px" data-i18n="fieldsHint">选择需要带进示例档案的补充字段：</p><div class="fields" id="fields"><label class="chip"><input type="checkbox" value="岗位" checked> <span data-i18n="role">岗位</span></label><label class="chip"><input type="checkbox" value="评分" checked> <span data-i18n="score">评分</span></label><label class="chip"><input type="checkbox" value="备注" checked> <span data-i18n="extraNote">补充备注</span></label></div>
+<div class="row"><button class="primary" id="audit" data-i18n="audit">检查与匹配</button><button id="reset" data-i18n="reset">恢复演示设置</button></div></section>
+<section class="card"><h2 data-i18n="sec2">02 / 匹配审计（实际计算）</h2><p class="notice" id="status" aria-live="polite">请选择样例与字段，点击“检查与匹配”。</p><div class="stats" id="stats" hidden></div><div id="auditWrap" class="tablewrap" hidden><table><thead><tr><th data-i18n="result">结果</th><th data-i18n="source">来源</th><th data-i18n="sampleRow">样例行</th><th data-i18n="id">ID</th><th data-i18n="note">说明</th></tr></thead><tbody id="details"></tbody></table></div><div class="row"><button id="auditDownload" disabled data-i18n="auditDownload">下载示例审计 CSV</button></div></section>
+<section class="card"><h2 data-i18n="sec3">03 / 预览与导出合成示例</h2><p class="muted" data-i18n="previewInfo">本体验版只生成固定示例档案模板，不能输入真实员工数据或自定义任意模板。正式版可在本地选择 XLSX、CSV / TSV 等并编辑模板。</p><div class="row"><label for="person" data-i18n="person">预览对象</label><select id="person" disabled><option>请先通过校验</option></select></div><div id="preview" class="preview" aria-live="polite">请先通过校验并选择预览对象。</div><div class="row"><button id="download" class="primary" disabled data-i18n="download">下载示例 DOCX ZIP</button><span id="downloadStatus" class="muted" aria-live="polite"></span></div>
+<p class="limit"><strong data-i18n="limitTitle">正式版与体验版：</strong><span data-i18n="limits">正式版的普通 XLSX 读取、跨工作簿及任意本地表格输入、模板自定义均没有放入本体验版。体验版界面可切换中英，内置样例数据及实际 Word、审计 CSV 仍为中文。HTML/JS 天生可查看或自行修改；本样例通过不提供任意输入功能限制体验范围，不提供 DRM、技术防拷贝或加密保证。</span></p></section><footer data-i18n="footer">仅内置人工构造的虚构样例，非客户档案。导出只写浏览器下载文件。正式版许可/价格需卖方确认；不联网、不保存用户正文。</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),enc=new TextEncoder();
+
+let lang='zh',statusRaw='',statusKind='',outputRaw='';
+const DICT={"brand":["叙白集 · 档案签 / FILE TAG DEMO","Xubaiji · File Tag / SYNTHETIC DEMO"],"title1":["Excel跨表匹配","Excel Cross-Sheet Matching"],"title2":["批量生成 Word","& Batch Word Generation"],"subtitle":["可操作合成体验版 · 内置虚构数据 · 真实 DOCX 输出","Interactive synthetic demo · Fixed fictional data · Real DOCX output"],"badge":["无上传 / 无安装 / 不读用户文件","No uploads / No installation / No user-file access"],"step1":["01 · 选固定样例","01 · Select a sample"],"step1sub":["观察主表与乱序补充表","View the master and shuffled supplemental tables"],"step2":["02 · 实际检查并匹配","02 · Check & match"],"step2sub":["发现错误则禁止导出","Errors block Word export"],"step3":["03 · 预览与下载","03 · Preview & download"],"step3sub":["生成合成示例的真实 Word","Generate real Word files from the synthetic sample"],"sec1":["01 / 选择内置样例与字段","01 / Select built-in sample and fields"],"intro":["体验版没有本地文件选择、任意文件导入或自定义数据入口。两套示例全部在本页内，姓名和编号均为虚构。","This demo has no file picker, arbitrary import or custom data input. Both built-in samples are fictional. Their Chinese names and cell values remain unchanged."],"sampleLabel":["内置样例","Built-in sample"],"sampleA":["样例 A：正常两表（乱序、补充独有）","Sample A: Valid tables (shuffled rows, extra ID)"],"sampleB":["样例 B：重复、空号、缺匹配、错误值","Sample B: Duplicates, blanks, missing matches, errors"],"master":["主表 · 人员（每人一行）","Master · People (one row per person)"],"extra":["补充表 · 业务（乱序）","Supplement · Records (shuffled rows)"],"joinKey":["关联字段","Match field"],"employeeId":["工号","Employee ID"],"name":["姓名","Name"],"personId":["人员编号","Person ID"],"role":["岗位","Role"],"score":["评分","Score"],"extraNote":["补充备注","Supplemental note"],"fieldsHint":["选择需要带进示例档案的补充字段：","Choose the supplemental fields to include in the sample documents:"],"audit":["检查与匹配","Check & match"],"reset":["恢复演示设置","Reset demo settings"],"sec2":["02 / 匹配审计（实际计算）","02 / Matching audit (calculated)"],"result":["结果","Result"],"source":["来源","Source"],"sampleRow":["样例行","Sample row"],"id":["ID","ID"],"note":["说明","Details"],"auditDownload":["下载示例审计 CSV","Download sample audit CSV"],"sec3":["03 / 预览与导出合成示例","03 / Preview and export synthetic samples"],"previewInfo":["本体验版只生成固定示例档案模板，不能输入真实员工数据或自定义任意模板。正式版可在本地选择 XLSX、CSV / TSV 等并编辑模板。","This demo generates only the fixed Chinese sample documents. The preview and downloaded Word and audit CSV keep the original Chinese sample content. No real employee data or custom template can be entered. The separate full product supports local XLSX, CSV/TSV and editable templates."],"person":["预览对象","Preview person"],"download":["下载示例 DOCX ZIP","Download sample DOCX ZIP"],"limitTitle":["正式版与体验版：","Full product vs. demo: "],"limits":["正式版的普通 XLSX 读取、跨工作簿及任意本地表格输入、模板自定义均没有放入本体验版。体验版界面可切换中英，内置样例数据及实际 Word、审计 CSV 仍为中文。HTML/JS 天生可查看或自行修改；本样例通过不提供任意输入功能限制体验范围，不提供 DRM、技术防拷贝或加密保证。","The demo omits the full product’s ordinary XLSX reader, cross-workbook and arbitrary local spreadsheet inputs, and custom templates. Switch the demo UI between Chinese and English; the fictional sample values and generated Word and audit CSV files remain Chinese. Local HTML/JS is inspectable and editable. The fixed-input boundary is not DRM, copy protection, or encryption."],"footer":["仅内置人工构造的虚构样例，非客户档案。导出只写浏览器下载文件。正式版许可/价格需卖方确认；不联网、不保存用户正文。","Only built-in fictional samples, no customer records. Exports are local browser downloads. Full-product price and license are subject to seller confirmation. No network or user-text persistence."]};
+const tr=k=>DICT[k]?.[lang==='en'?1:0]??k;
+const labels={'工号':'Employee ID','姓名':'Name','部门':'Department','人员编号':'Person ID','岗位':'Role','评分':'Score','备注':'Note','主表':'Master','补充表':'Supplement','通过':'Passed','未匹配':'Unmatched','重复行':'Duplicate rows','空ID':'Blank IDs','错误值':'Error values','补充独有':'Supplement-only','阻塞项':'Blockers','重复ID':'Duplicate ID','已匹配':'Matched','补充表独有':'Supplement only','Excel错误类型（模拟）':'Simulated Excel error'};
+function label(v){return lang==='en'?(labels[v]??v):v}
+function tmsg(v){
+ if(lang!=='en'||!v)return v;
+ const exact={
+ '请选择样例和字段后，点击“检查与匹配”。':'Select a sample and fields, then click Check & match.',
+ '选择样例和字段后，点击“检查与匹配”。':'Select a sample and fields, then click Check & match.',
+ '请选择样例与字段，点击“检查与匹配”。':'Select a sample and fields, then click Check & match.',
+ '设置已变更，请重新检查与匹配。':'Settings changed. Run Check & match again.',
+ '已恢复默认虚构样例，请重新检查。':'Default fictional sample restored. Run Check & match again.',
+ '请选择内置示例及至少一个补充字段。':'Select a built-in sample and at least one supplemental field.',
+ '请先通过校验':'Run a successful check first',
+ '请先通过校验并选择预览对象。':'Run a successful check, then select a sample person. The actual document is Chinese.',
+ '没有可匹配的编号':'No identifier to match',
+ '补充表无此值':'No match in the supplemental table',
+ '仅提示，不加入主表':'Informational only; not added to the master table',
+ '内置模拟 Excel 错误类型（非从用户文件读取）':'Built-in simulated Excel error type, not read from a user file',
+ '体验版不接收任何文件；请使用内置虚构样例。':'This demo accepts no files. Use the built-in fictional samples.'
+ };
+ if(exact[v])return exact[v];
+ let m;
+ if((m=/^发现 (\d+) 项阻塞问题。示例模式不会导出异常数据。切换正常样例或核对选择的关联字段。$/.exec(v)))return 'Found '+m[1]+' blocker(s). Word export is disabled. Try the valid sample or correct the selected match fields.';
+ if((m=/^实际匹配通过 (\d+) 条，补充独有 (\d+) 条。可以预览并下载真实示例 DOCX。$/.exec(v)))return 'Matched '+m[1]+' record(s); '+m[2]+' supplemental-only. Preview and download real sample DOCX files.';
+ if((m=/^已请求保存 (\d+) 份虚构可编辑 Word。$/.exec(v)))return 'Requested download of '+m[1]+' editable fictional Word document(s).';
+ if((m=/^出现 (\d+) 次$/.exec(v)))return 'Appears '+m[1]+' times';
+ if((m=/^补充表样例第 (\d+) 行$/.exec(v)))return 'Supplement sample row '+m[1];
+ if((m=/^内置示例单元格：(.+)$/.exec(v)))return 'Built-in example cell: '+m[1].split('、').map(label).join(', ');
+ return v;
+}
+function setOutputStatus(v){outputRaw=v;$('downloadStatus').textContent=tmsg(v)}
+function switchLanguage(){
+ lang=$('langSelect').value==='en'?'en':'zh';document.documentElement.lang=lang==='en'?'en':'zh-CN';
+ document.title=lang==='en'?'Excel Cross-Sheet Matching & Batch Word Generation · File Tag Synthetic Demo':'Excel跨表匹配批量生成Word · 档案签合成体验版';
+ for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=tr(el.dataset.i18n);
+ paintSource();
+ const oldPerson=$('person').value;
+ if(state&&state.signature===signature()){
+  renderResult(state,oldPerson);
+ }else{
+  $('person').replaceChildren();const o=document.createElement('option');o.textContent=tmsg('请先通过校验');$('person').append(o);$('person').disabled=true;
+  $('preview').textContent=tmsg('请先通过校验并选择预览对象。');
+  setStatus(statusRaw,statusKind);
+ }
+ $('downloadStatus').textContent=tmsg(outputRaw);
+}
+
+const fixed={
+ clean:{m:[
+  {'工号':'0001','姓名':'虚构甲','部门':'示例部'},
+  {'工号':'0002','姓名':'虚构乙','部门':'演示部'}
+ ],e:[
+  {'人员编号':'0002','岗位':'文档演示','评分':'0','备注':'补充乙'},
+  {'人员编号':'0001','岗位':'流程演示','评分':'86','备注':'含逗号, 与"引号"\n第二行'},
+  {'人员编号':'0099','岗位':'仅补充','评分':'99','备注':'不加入主表'}
+ ]},
+ bad:{m:[
+  {'工号':'0001','姓名':'虚构甲','部门':'示例部'},
+  {'工号':'0001','姓名':'虚构重复','部门':'演示部'},
+  {'工号':'','姓名':'虚构空号','部门':'演示部'},
+  {'工号':'0098','姓名':'虚构未匹配','部门':'演示部'},
+  {'工号':'#N/A','姓名':'虚构错误值','部门':'演示部',_errors:['工号']}
+ ],e:[
+  {'人员编号':'0001','岗位':'流程演示','评分':'86','备注':'重复一'},
+  {'人员编号':'0001','岗位':'文档演示','评分':'0','备注':'重复二'},
+  {'人员编号':'','岗位':'虚构空号','评分':'0','备注':'空ID'},
+  {'人员编号':'0099','岗位':'仅补充','评分':'99','备注':'不加入主表'},
+  {'人员编号':'#N/A','岗位':'虚构错误值','评分':'0','备注':'模拟Excel错误',_errors:['人员编号']}
+ ]}
+};
+const MH=['工号','姓名','部门'],EH=['人员编号','岗位','评分','备注'];
+const norm=x=>String(x??'').trim();
+let state=null;
+function signature(){return JSON.stringify([$('scenario').value,$('masterKey').value,$('extraKey').value,[...$('fields').querySelectorAll('input:checked')].map(x=>x.value)])}
+function getConfig(){const s=$('scenario').value,m=$('masterKey').value,e=$('extraKey').value,f=[...$('fields').querySelectorAll('input:checked')].map(x=>x.value);if(!Object.prototype.hasOwnProperty.call(fixed,s)||!['工号','姓名'].includes(m)||!['人员编号','岗位'].includes(e)||!f.length||f.some(x=>!['岗位','评分','备注'].includes(x)))throw Error('请选择内置示例及至少一个补充字段。');return {s,m,e,f}}
+function setStatus(msg,kind=''){statusRaw=msg;statusKind=kind;const el=$('status');el.textContent=tmsg(msg);el.className='notice'+(kind?' '+kind:'')}
+function invalidate(msg){state=null;$('stats').replaceChildren();$('stats').hidden=true;$('details').replaceChildren();$('auditWrap').hidden=true;$('auditDownload').disabled=true;$('download').disabled=true;$('person').replaceChildren();const o=document.createElement('option');o.textContent=tmsg('请先通过校验');$('person').append(o);$('person').disabled=true;$('preview').textContent=tmsg('请先通过校验并选择预览对象。');setOutputStatus('');setStatus(msg||'设置已变更，请重新检查与匹配。')}
+function table(head,body,headers,rows){head.replaceChildren();body.replaceChildren();const tr=document.createElement('tr');for(const c of headers){const th=document.createElement('th');th.textContent=label(c);tr.append(th)}head.append(tr);for(const r of rows){const row=document.createElement('tr');for(const c of headers){const d=document.createElement('td');d.textContent=r[c]??'';if(r._errors?.includes(c)){d.className='bad';d.title=tmsg('内置模拟 Excel 错误类型（非从用户文件读取）')}row.append(d)}body.append(row)}}
+function paintSource(){const x=fixed[$('scenario').value]||fixed.clean;table($('mHead'),$('mBody'),MH,x.m);table($('eHead'),$('eBody'),EH,x.e)}
+function audit(cfg){
+ const x=fixed[cfg.s],counts={main:x.m.length,pass:0,miss:0,dup:0,blank:0,err:0,extra:0,blocked:0},items=[],records=[];
+ function add(status,src,row,id,note,block=false){items.push({status,src,row,id,note,block});if(block)counts.blocked++}
+ function map(data,key,src){const v=new Map();for(const [i,r] of data.entries()){const id=norm(r[key]);if(r._errors?.length){counts.err++;add('Excel错误类型（模拟）',src,i+2,id,'内置示例单元格：'+r._errors.join('、'),true);continue}
+ if(!id){counts.blank++;add('空ID',src,i+2,'','没有可匹配的编号',true);continue}if(!v.has(id))v.set(id,[]);v.get(id).push({r,i:i+2})}
+ for(const [id,rs] of v)if(rs.length>1)for(const r of rs){counts.dup++;add('重复ID',src,r.i,id,'出现 '+rs.length+' 次',true)}return v}
+ const a=map(x.m,cfg.m,'主表'),b=map(x.e,cfg.e,'补充表');
+ for(const [i,r] of x.m.entries()){const id=norm(r[cfg.m]);if(r._errors?.length||!id||a.get(id)?.length!==1)continue;const hit=b.get(id);if(!hit){counts.miss++;add('未匹配','主表',i+2,id,'补充表无此值',true);continue}if(hit.length!==1)continue;counts.pass++;add('已匹配','主表',i+2,id,'补充表样例第 '+hit[0].i+' 行');records.push({id:r.工号,name:r.姓名,dept:r.部门,extra:cfg.f.map(f=>[f,hit[0].r[f]??''])})}
+ for(const [id,rs] of b)if(rs.length===1&&!a.has(id)){counts.extra++;add('补充表独有','补充表',rs[0].i,id,'仅提示，不加入主表')}
+ return {counts,items,records,cfg};
+}
+function renderResult(a,oldPerson=''){ $('stats').replaceChildren();$('details').replaceChildren();$('person').replaceChildren();$('person').disabled=true;$('download').disabled=true;$('preview').textContent=tmsg('请先通过校验并选择预览对象。');for(const [k,v] of [['主表',a.counts.main],['通过',a.counts.pass],['未匹配',a.counts.miss],['重复行',a.counts.dup],['空ID',a.counts.blank],['错误值',a.counts.err],['补充独有',a.counts.extra],['阻塞项',a.counts.blocked]]){let s=document.createElement('span');s.textContent=label(k)+' '+v;$('stats').append(s)}$('stats').hidden=false;for(const r of [...a.items].sort((x,y)=>Number(y.block)-Number(x.block))){const tr=document.createElement('tr');for(const k of ['status','src','row','id','note']){const d=document.createElement('td');d.textContent=k==='status'||k==='src'?label(r[k]):k==='note'?tmsg(r[k]):r[k];if(k==='status')d.className=r.block?'bad':r.status==='已匹配'?'ok':'';tr.append(d)}$('details').append(tr)}$('auditWrap').hidden=false;$('auditDownload').disabled=false;
+ if(a.counts.blocked||!a.records.length){const o=document.createElement('option');o.textContent=tmsg('请先通过校验');$('person').append(o);setStatus('发现 '+a.counts.blocked+' 项阻塞问题。示例模式不会导出异常数据。切换正常样例或核对选择的关联字段。','bad');return}
+ for(const [i,r] of a.records.entries()){const o=document.createElement('option');o.value=String(i);o.textContent=r.id+' · '+r.name;$('person').append(o)}if([...$('person').options].some(o=>o.value===oldPerson))$('person').value=oldPerson;$('person').disabled=false;$('download').disabled=false;preview();setStatus('实际匹配通过 '+a.counts.pass+' 条，补充独有 '+a.counts.extra+' 条。可以预览并下载真实示例 DOCX。','ok')}
+function lines(r){return ['虚构个人档案（体验示例）','工号：'+r.id,'姓名：'+r.name,'部门：'+r.dept,...r.extra.flatMap(([k,v])=>((k==='备注'?'补充备注':k)+'：'+v).split(/\r\n|\n|\r/))]}
+function preview(){if(!state||state.signature!==signature()||state.counts.blocked)return;const r=state.records[Number($('person').value)];if(r)$('preview').textContent=lines(r).join('\n')}
+$('scenario').addEventListener('change',()=>{paintSource();invalidate()});for(const id of ['masterKey','extraKey'])$(id).addEventListener('change',()=>invalidate());$('fields').addEventListener('change',()=>invalidate());$('person').addEventListener('change',preview);
+$('reset').addEventListener('click',()=>{$('scenario').value='clean';$('masterKey').value='工号';$('extraKey').value='人员编号';for(const c of $('fields').querySelectorAll('input'))c.checked=true;paintSource();invalidate('已恢复默认虚构样例，请重新检查。')});
+$('audit').addEventListener('click',()=>{invalidate();try{const cfg=getConfig(),a=audit(cfg);state={...a,signature:signature()};renderResult(state)}catch(e){setStatus(e.message,'bad')}});
+/* Minimal output renderer for the fixed demo only. No XLSX/CSV input parser, file picker,
+   template editor, or paid application shipped. Stored ZIP + minimal OOXML. */
+const ct=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let i=0;i<8;i++)c=c&1?0xedb88320^(c>>>1):c>>>1;ct[n]=c>>>0}
+function crc(a){let c=0xffffffff;for(const b of a)c=ct[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function cat(xs){let d=new Uint8Array(xs.reduce((n,x)=>n+x.length,0)),off=0;for(const x of xs){d.set(x,off);off+=x.length}return d}
+function zip(files){const local=[],central=[];let pos=0,cs=0;for(const [name,body] of files){const n=enc.encode(name),b=typeof body==='string'?enc.encode(body):body,L=new Uint8Array(30),l=new DataView(L.buffer),C=new Uint8Array(46),c=new DataView(C.buffer),h=crc(b);
+ l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(12,33,true);l.setUint32(14,h,true);l.setUint32(18,b.length,true);l.setUint32(22,b.length,true);l.setUint16(26,n.length,true);
+ c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,33,true);c.setUint32(16,h,true);c.setUint32(20,b.length,true);c.setUint32(24,b.length,true);c.setUint16(28,n.length,true);c.setUint32(42,pos,true);
+ local.push(L,n,b);central.push(C,n);pos+=L.length+n.length+b.length;cs+=C.length+n.length}
+ let e=new Uint8Array(22),d=new DataView(e.buffer);d.setUint32(0,0x06054b50,true);d.setUint16(8,files.length,true);d.setUint16(10,files.length,true);d.setUint32(12,cs,true);d.setUint32(16,pos,true);return cat([...local,...central,e])}
+const XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function docx(r){const paras=lines(r).map((v,i)=>'<w:p><w:r>'+(i===0?'<w:rPr><w:b/><w:sz w:val="32"/></w:rPr>':'')+'<w:t xml:space="preserve">'+esc(v)+'</w:t></w:r></w:p>').join('');
+ return zip([
+ ['[Content_Types].xml',XML+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+ ['_rels/.rels',XML+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+ ['word/document.xml',XML+'<w:document xmlns:w="'+W+'"><w:body>'+paras+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>']
+ ])}
+function save(data,type,name){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const stamp=()=>new Date().toISOString().replace(/[:.]/g,'-');
+const q=v=>{let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+$('auditDownload').addEventListener('click',()=>{if(!state||state.signature!==signature())return;const rows=[['结果','来源','样例行','ID','说明'],...state.items.map(r=>[r.status,r.src,r.row,r.id,r.note])];save('\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8','档案签_合成示例_审计_'+stamp()+'.csv')});
+$('download').addEventListener('click',()=>{if(!state||state.signature!==signature()||state.counts.blocked||!state.records.length)return;
+ // Records come exclusively from fixed examples and fixed field choices.
+ const files=state.records.map(r=>['虚构档案_'+r.id+'.docx',docx(r)]);save(zip(files),'application/zip','档案签_合成示例_'+files.length+'份_'+stamp()+'.zip');setOutputStatus('已请求保存 '+files.length+' 份虚构可编辑 Word。')});
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();setOutputStatus('体验版不接收任何文件；请使用内置虚构样例。')});
+$('langSelect').value='zh';document.documentElement.lang='zh-CN';$('langSelect').addEventListener('change',switchLanguage);paintSource();invalidate('选择样例和字段后，点击“检查与匹配”。');
+</script></body></html>
